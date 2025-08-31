@@ -1,0 +1,20 @@
+#! /usr/bin/env bash
+
+dotfiles-add() {
+    if [ $# = 0 ]; then 
+	echo "Usage: $( basename "$0" ) <pkg_name> ..."
+	return 2
+    fi
+    conf_dir="${XDG_CONFIG_HOME:-$HOME/.config}"
+    for pkg_name in "$@"; do
+	if [ -d "$conf_dir/$pkg_name" ]; then
+	    mkdir -p "$HOME/.dotfiles/$pkg_name/.config/$pkg_name"
+	    cp -a "$conf_dir/$pkg_name/." \
+		"$HOME/.dotfiles/$pkg_name/.config/$pkg_name"
+	    echo "Added $pkg_name to dotfiles!"
+	else
+	    echo "Directory $conf_dir/$pkg_name does not exist!"
+	fi
+    done
+}
+

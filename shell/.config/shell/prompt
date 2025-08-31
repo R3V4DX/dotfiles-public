@@ -1,0 +1,18 @@
+#! /usr/bin/sh
+prompt() { nvim "$HOME/.config/shell/prompt"; }
+
+prompt_n="${prompt_n:-powerlevel10k}"
+if [ "$CURRENT_SHELL" ] && [ "$prompt_n" = "starship" ] || [ "$prompt_n" = "oh-my-posh" ]; then 
+	eval "$( $prompt_n init "$CURRENT_SHELL" )"
+elif [ "$CURRENT_SHELL" = "zsh" ] && [ "$prompt_n" = powerlevel10k ]; then
+    # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.config/zsh/.zshrc.
+    # Initialization code that may require console input (password prompts, [y/n]
+    # confirmations, etc.) must go above this block; everything else may go below.
+    if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-$(whoami).zsh" ]]; then
+      source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-$(whoami).zsh"
+    fi
+    source "$XDG_DATA_HOME/zsh/plugins/powerlevel10k/powerlevel10k.zsh-theme"
+    [[ ! -f "$XDG_CONFIG_HOME/p10k/p10k.zsh" ]] || source "$XDG_CONFIG_HOME/p10k/p10k.zsh"
+else
+    eval $( starship init "$CURRENT_SHELL" )
+fi

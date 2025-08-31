@@ -1,0 +1,88 @@
+#! /usr/bin/env bash
+# ls
+LS_ARGS=(eza -F --icons --group-directories-first)
+alias ls='${LS_ARGS[@]}'
+alias la='${LS_ARGS[@]} -a'
+alias l='${LS_ARGS[@]} -l'
+alias ll='${LS_ARGS[@]} -la'
+alias tree="ls --tree"
+alias lt="tree"
+
+# editor
+n() { if [ $# = 0 ]; then nvim . ; else nvim "$@"; fi; }
+alias vim="nvim"
+alias v="vim"
+alias ed="v"
+alias e="v"
+
+# other
+alias cls="clear"
+alias batcat="bat"
+alias ai="ollama"
+alias r1="ai run deepseek-r1:1.5b"
+alias r1B="ai run deepseek-r1"
+alias g="git"
+alias ssh='ssh -F $XDG_CONFIG_HOME/ssh/config -o UserKnownHostsFile=$XDG_CONFIG_HOME/ssh/known_hosts'
+alias mkdir='mkdir -p'
+
+# shell
+get_shell_name() {
+    if [ "$ZSH_VERSION" ]; then
+	echo "zsh"
+    elif [ "$BASH_VERSION" ]; then
+	echo "bash"
+    fi
+}
+CURRENT_SHELL="$( get_shell_name )"
+if [ "$CURRENT_SHELL" ]; then
+    alias sh-refresh='exec $CURRENT_SHELL -il'
+fi
+
+# aliases management
+aliases() {
+	local aliases_filename
+	aliases_filename="$XDG_CONFIG_HOME/shell/aliases"
+	[ $# = 0 ] && bat -Pp "$aliases_filename" && return 0
+	[ $# = 1 ] && case "$1" in
+		'-e') vim "$aliases_filename"  \
+		    && return 0;;
+		'-p') echo "$aliases_filename" \
+		    && return 0;;
+		*) echo Usage: aliases '[-e | -p]' && \
+		    return 1;;
+	esac
+	[ $# -ge 2 ] && echo Usage: aliases '[-e | -p]' \
+	    && return 2
+}
+
+add_to_path() {
+	for new_path in "$@"; do
+		case ":$PATH:" in
+			*":$new_path:"*) ;;  # already in PATH, skip
+			*) PATH="${PATH:+"$PATH:"}$new_path" ;;
+		esac
+        done
+}
+
+bashrc() {
+	e "$XDG_CONFIG_HOME/bash/.bashrc"
+}
+
+zshrc() {
+	case "$1" in
+	    "-p") echo "$XDG_CONFIG_HOME/zsh/.zshrc" ;;
+	    *) e "$XDG_CONFIG_HOME/zsh/.zshrc" ;;
+	esac
+}
+
+sh-config() { 
+    case "$CURRENT_SHELL" in
+	"bash") bashrc "$@";;
+	"zsh") zshrc "$@" ;;
+	"") echo "Current shell is not set!!!" \
+	    && return 1 ;;
+	*) echo "Shell not supported!!!" \
+	    && return 2 ;;
+    esac
+}
+

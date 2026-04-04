@@ -15,6 +15,19 @@ alias v="vim"
 alias ed="v"
 alias e="v"
 
+# git
+alias g="git"
+alias ga="g add"
+alias gaa="g add --all"
+alias gs="g status -sb"
+alias gss="g status"
+alias gc="g commit -m"
+alias gcl="g clone"
+alias gl="g log --graph --oneline"
+alias gla="g log --graph --oneline --all"
+alias gsw="g switch"
+alias gb="git branch"
+
 # other
 alias cls="clear"
 if command -v batcat >/dev/null 2>&1; then alias bat="batcat";
@@ -22,7 +35,6 @@ elif command -v bat >/dev/null 2>&1; then alias batcat="bat"; fi
 alias ai="ollama"
 alias r1="ai run deepseek-r1:1.5b"
 alias r1B="ai run deepseek-r1"
-alias g="git"
 alias ssh='ssh -F $XDG_CONFIG_HOME/ssh/config -o UserKnownHostsFile=$XDG_CONFIG_HOME/ssh/known_hosts'
 alias mkdir='mkdir -p'
 
